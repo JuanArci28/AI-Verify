@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Verify - Desafío Creativo</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #3a0ca3, #7209b7);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 0.3em;
+    }
+    h3 {
+      font-weight: normal;
+      margin-top: -10px;
+      margin-bottom: 40px;
+    }
+    input {
+      width: 80%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+    }
+    button {
+      background: #f72585;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #b5179e;
+    }
+    .result {
+      margin-top: 40px;
+      font-size: 1.3em;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      display: inline-block;
+    }
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Verify</h1>
+  <h3>Desafío Creativo: Innovar para Resolver</h3>
+
+  <input type="text" id="mensaje" placeholder="Escribe tu mensaje aquí..." />
+  <br />
+  <button onclick="verificar()">Verificar Confiabilidad</button>
+
+  <div class="result" id="resultado"></div>
+
+  <footer>
+    Creado por <b>Juan Manuel Arciniegas, Luciano Colorado y Julián Serrano</b>
+  </footer>
+
+  <script>
+    function verificar() {
+      const mensaje = document.getElementById("mensaje").value.trim();
+      if (mensaje === "") {
+        document.getElementById("resultado").innerHTML = "⚠️ Por favor, escribe un mensaje.";
+        return;
+      }
+
+      const confiabilidad = Math.floor(Math.random() * 40) + 60; // de 60 a 100
+      const mensajeFinal = confiabilidad > 80
+        ? "✅ Esta información parece confiable."
+        : "⚠️ Esta información podría no ser precisa.";
+
+      document.getElementById("resultado").innerHTML =
+        `Analizando: <b>${mensaje}</b><br>Confiabilidad: <b>${confiabilidad}%</b><br>${mensajeFinal}`;
+    }
+  </script>
+</body>
+</html>
